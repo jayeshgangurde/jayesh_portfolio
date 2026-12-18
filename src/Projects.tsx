@@ -38,7 +38,7 @@ function ProjectPreview({ preview }: { preview: Project['preview'] }) {
         <div className="mock-chrome"><span /><span /><span /></div>
         {preview === 'ai' ? (
           <div className="mock-landing">
-            <div>Scout <strong>AI agent governance</strong></div>
+            <div>Scout <strong>AI agent governance</strong></div> 
             <div className="mock-diagram">✦</div>
           </div>
         ) : (
