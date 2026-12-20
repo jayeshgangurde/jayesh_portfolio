@@ -1,10 +1,12 @@
+import scoutLogo from '../assets/scout-logo.webp';
+import goworklyLogo from '../assets/goworkly-logo.svg';
 import type { CSSProperties } from 'react';
 
 interface Project {
   title: string;
-  time: string;
+  time?: string;
   description: string;
-  preview: 'hr' | 'health' | 'ai';
+  preview: 'hr' | 'sygnal' | 'ai';
   technologies?: readonly string[];
 }
 
@@ -17,10 +19,11 @@ const projects: Project[] = [
     technologies: ['React', 'TypeScript', 'Vite', 'Storybook'],
   },
   {
-    title: 'InstantAuth',
-    time: 'Mar 2025 – Jul 2025',
-    description: 'A healthcare web application for managing patient and provider information.',
-    preview: 'health',
+    title: 'SYGNAL',
+    time: 'SYGNAL · Nov 2026 – Present',
+    description: 'A unified platform for healthcare and business solutions, bringing virtual services, revenue cycle management, and AI-powered communication together.',
+    preview: 'sygnal',
+    technologies: ['React', 'TypeScript', 'Vite', 'Storybook'],
   },
   {
     title: 'Scout Agentic',
@@ -32,42 +35,79 @@ const projects: Project[] = [
 ];
 
 function ProjectPreview({ preview }: { preview: Project['preview'] }) {
+  if (preview === 'hr') return (
+    <div className="preview hr" aria-hidden="true">
+      <div className="goworkly-preview">
+        <div className="goworkly-topbar"><img className="goworkly-logo" src={goworklyLogo} alt="goWorkly" width="619" height="168" /><i /></div>
+        <div className="goworkly-body">
+          <div className="goworkly-sidebar"><span>Attendance</span><span>HR Admin</span></div>
+          <div className="goworkly-panels">
+            <div className="goworkly-panel"><strong>Attendance</strong><div className="calendar-placeholders">{Array.from({ length: 28 }, (_, i) => <i key={i} />)}</div></div>
+            <div className="goworkly-panel"><strong>Today’s Timeline</strong><div className="goworkly-skeleton"><i /><i /></div><strong>Manage Attendance</strong><div className="goworkly-skeleton"><i /><i /></div></div>
+            <div className="goworkly-panel"><strong>Holidays</strong><div className="goworkly-skeleton"><i /><i /></div></div>
+            <div className="goworkly-panel"><strong>Leave Summary</strong><div className="goworkly-skeleton"><i /></div><strong>Work Summary</strong><div className="goworkly-skeleton"><i /></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+  if (preview === 'sygnal') return (
+    <div className="preview sygnal" aria-hidden="true">
+      <div className="sygnal-site">
+        <div className="sygnal-nav">
+          <b className="sygnal-brand">
+            <svg className="sygnal-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="sygnal-icon-bg" x2="0" y2="1"><stop stopColor="#253c10" /><stop offset="1" stopColor="#081409" /></linearGradient>
+              </defs>
+              <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#sygnal-icon-bg)" stroke="#516c24" />
+              <path d="M9 13v8m5-12v16m5-14v12m5-9v6" stroke="#c8f64c" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+            SYGNAL
+          </b>
+          <span className="sygnal-demo">Request a demo</span>
+        </div>
+        <div className="sygnal-hero">
+          <strong>One platform.<br /><span>Built around your organization.</span></strong>
+          <div className="sygnal-copy-placeholder"><i /><i /></div>
+          <div className="sygnal-choices">
+            <div><i /><i /><i /></div>
+            <div><i /><i /><i /></div>
+          </div>
+          <div className="sygnal-divider" />
+          <div className="sygnal-services">
+            {['Virtual Services', 'RCM', 'Call Center'].map((name, i) => (
+              <div key={name}><span>{['⌁', '▤', '◉'][i]}</span><b>{name}</b><i /><i /><i /></div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
   return (
-    <div className={`preview ${preview}`} aria-hidden="true">
-      <div className="mockup">
-        <div className="mock-chrome"><span /><span /><span /></div>
-        {preview === 'ai' ? (
-          <div className="mock-landing">
-            <div>Scout <strong>AI agent governance</strong></div> 
-            <div className="mock-diagram">✦</div>
+    <div className="preview scout" aria-hidden="true">
+      <div className="scout-site">
+        <div className="scout-nav">
+          <img className="scout-logo" src={scoutLogo} alt="Scout" width="378" height="125" />
+          <span className="scout-nav-lines"><i /><i /><i /></span>
+          <span className="scout-demo">Book a Demo</span>
+        </div>
+        <div className="scout-hero">
+          <div className="scout-copy">
+            <span className="scout-pill">Governing AI agents responsibly</span>
+            <strong>Build, Deploy &amp;<br />Command AI Agents<br /><span>With Confidence</span></strong>
+            <div className="scout-placeholder"><i /><i /><i /><i /></div>
+            <div className="scout-actions"><span>Schedule a Demo ↗</span><span>Explore the Platform</span></div>
+            <div className="scout-trust"><i /><i /><i /></div>
           </div>
-        ) : (
-          <div className="mock-dashboard">
-            <div className="mock-sidebar">
-              <b>{preview === 'hr' ? 'goWorkly' : 'InstantAuth'}</b>
-              <i /><i /><i />
+          <div className="scout-feature">
+            <div className="scout-feature-art">
+              <div className="scout-placeholder"><i /><i /><i /></div>
+              <div className="scout-feature-tile"><span>◎</span><i /><i /></div>
             </div>
-            <div className="mock-main">
-              {preview === 'hr' ? (
-                <>
-                  <strong>Attendance overview</strong>
-                  <div className="mock-stats"><i /><i /><i /></div>
-                  <div className="mock-bars">
-                    {[50, 86, 69, 94, 75].map(height => (
-                      <i key={height} style={{ '--bar-height': `${height}%` } as CSSProperties} />
-                    ))}
-                  </div>
-                </>
-              ) : (
-                <>
-                  <strong>Patient &amp; provider records</strong>
-                  <div className="mock-stats"><i /><i /></div>
-                  <div className="mock-rows"><i /><i /><i /></div>
-                </>
-              )}
-            </div>
+            <div className="scout-placeholder"><i /><i /><i /><i /></div>
           </div>
-        )}
+        </div>
       </div>
     </div>
   );
@@ -94,7 +134,7 @@ export default function Projects() {
             >
               <ProjectPreview preview={preview} />
               <h3>{title}</h3>
-              <p className="meta">{time}</p>
+              {time && <p className="meta">{time}</p>}
               <p className="project-description">{description}</p>
               {technologies && (
                 <ul className="tags" aria-label="Technologies">

@@ -13,7 +13,6 @@ export default function Contact() {
   const emailLink = useRef<HTMLAnchorElement>(null);
   const copyReset = useRef<number | undefined>(undefined);
   const [copyStatus, setCopyStatus] = useState<keyof typeof copyMessages>('idle');
-  const [draftUrl, setDraftUrl] = useState('');
   const emailCopied = copyStatus === 'copied';
 
   useEffect(() => () => window.clearTimeout(copyReset.current), []);
@@ -37,18 +36,6 @@ export default function Contact() {
         setCopyStatus('manual');
       }
     }
-  }
-
-  function openGmailDraft(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const fields = new FormData(event.currentTarget);
-    const name = String(fields.get('name') ?? '');
-    const email = String(fields.get('email') ?? '');
-    const message = String(fields.get('message') ?? '');
-
-    const url = createGmailDraft(name, email, message);
-    setDraftUrl(url);
-    window.open(url, '_blank', 'noopener,noreferrer');
   }
 
   return (
@@ -85,31 +72,52 @@ export default function Contact() {
             <li><a className="text-link" href="https://linkedin.com/in/jayeshgangurde" target="_blank" rel="noopener">Connect on LinkedIn <span className="arrow" aria-hidden="true">↗</span></a></li>
           </ul>
         </div>
-        <form
-          className="contact-form"
-          id="contact-form"
-          method="post"
-          data-reveal=""
-          style={{ '--delay': '.08s' } as CSSProperties}
-          onSubmit={openGmailDraft}
-        >
-          <div className="form-row">
-            <label htmlFor="name">Your name
-              <input id="name" name="name" autoComplete="name" required />
-            </label>
-            <label htmlFor="email">Your email
-              <input id="email" name="email" type="email" autoComplete="email" required />
-            </label>
-          </div>
-          <label htmlFor="message">Message
-            <textarea id="message" name="message" rows={5} required />
-          </label>
-          <button className="button" type="submit">Open Gmail Draft <span className="arrow" aria-hidden="true">↗</span></button>
-          <p className="meta" id="form-status" role="status" hidden={!draftUrl}>
-            Review and send your draft in Gmail. {draftUrl && <a className="text-link" href={draftUrl} rel="noreferrer">Open it in this tab</a>}
-          </p>
-        </form>
+        <ContactForm />
       </div>
     </section>
+  );
+}
+
+export function ContactForm({ popup = false }: { popup?: boolean }) {
+  const prefix = popup ? 'popup-' : '';
+  const [draftUrl, setDraftUrl] = useState('');
+
+  function openGmailDraft(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    const name = String(fields.get('name') ?? '');
+    const email = String(fields.get('email') ?? '');
+    const message = String(fields.get('message') ?? '');
+
+    const url = createGmailDraft(name, email, message);
+    setDraftUrl(url);
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
+  return (
+    <form
+      className="contact-form"
+      id={prefix + "contact-form"}
+      method="post"
+      data-reveal={popup ? undefined : ""}
+      style={{ '--delay': '.08s' } as CSSProperties}
+      onSubmit={openGmailDraft}
+    >
+      <div className="form-row">
+        <label htmlFor={prefix + "name"}>Your name
+          <input id={prefix + "name"} name="name" autoComplete="name" required />
+        </label>
+        <label htmlFor={prefix + "email"}>Your email
+          <input id={prefix + "email"} name="email" type="email" autoComplete="email" required />
+        </label>
+      </div>
+      <label htmlFor={prefix + "message"}>Message
+        <textarea id={prefix + "message"} name="message" rows={5} required />
+      </label>
+      <button className="button" type="submit">Open Gmail Draft <span className="arrow" aria-hidden="true">↗</span></button>
+      <p className="meta" id={prefix + "form-status"} role="status" hidden={!draftUrl}>
+        Review and send your draft in Gmail. {draftUrl && <a className="text-link" href={draftUrl} rel="noreferrer">Open it in this tab</a>}
+      </p>
+    </form>
   );
 }
