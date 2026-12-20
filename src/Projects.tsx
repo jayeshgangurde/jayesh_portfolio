@@ -56,7 +56,7 @@ function ProjectPreview({ preview }: { preview: Project['preview'] }) {
       <div className="sygnal-site">
         <div className="sygnal-nav">
           <b className="sygnal-brand">
-            <svg className="sygnal-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <svg className="sygnal-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"> 
               <defs>
                 <linearGradient id="sygnal-icon-bg" x2="0" y2="1"><stop stopColor="#253c10" /><stop offset="1" stopColor="#081409" /></linearGradient>
               </defs>
